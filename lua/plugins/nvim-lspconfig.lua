@@ -27,6 +27,10 @@ return {
 		local emmet_ls_consigs = require("plugins.lsp-configs.emmet_ls")
 		local djlsp_consigs = require("plugins.lsp-configs.djlsp")
 		local qmlls_config = require("plugins.lsp-configs.qmlls")
+		local kotlin_lsp_config = require("plugins.lsp-configs.kotlin_lsp")
+		local kotlin_language_server_config = require("plugins.lsp-configs.kotlin_language_server")
+		local gradle_ls_config = require("plugins.lsp-configs.gradle_ls")
+		local lemminx_config = require("plugins.lsp-configs.lemminx")
 
 		-- local navic = require("plugins.lsp-configs.navic")
 		-- navic.setup()
@@ -124,6 +128,34 @@ return {
 			vim.tbl_extend("force", {
 				capabilities = base_capabilities,
 			}, qmlls_config)
+		)
+
+		vim.lsp.config(
+			"kotlin_lsp",
+			vim.tbl_extend("force", {
+				capabilities = base_capabilities,
+			}, kotlin_lsp_config)
+		)
+
+		vim.lsp.config(
+			"kotlin_language_server",
+			vim.tbl_extend("force", {
+				capabilities = base_capabilities,
+			}, kotlin_language_server_config)
+		)
+
+		vim.lsp.config(
+			"gradle_ls",
+			vim.tbl_extend("force", {
+				capabilities = base_capabilities,
+			}, gradle_ls_config)
+		)
+
+		vim.lsp.config(
+			"lemminx",
+			vim.tbl_extend("force", {
+				capabilities = base_capabilities,
+			}, lemminx_config)
 		)
 
 		mason_lspconfig.setup()

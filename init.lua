@@ -29,8 +29,13 @@ vim.opt.termguicolors = true -- تفعيل الألوان الحقيقية (لا
 
 -- 4. التعرف على صيغ الملفات (تم دمج النمط ليشمل أي ملف يبدأ أو يحتوي على requirements)
 vim.filetype.add({
+	extension = {
+		kts = "kotlin",
+	},
 	pattern = {
 		[".*requirements.*%.txt$"] = "requirements",
+		[".*%.gradle%.kts$"] = "kotlin",
+		[".*%.gradle$"] = "groovy",
 	},
 })
 

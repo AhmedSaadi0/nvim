@@ -5,6 +5,14 @@ return {
 	cmd = { "TSInstall", "TSBufEnable", "TSBufDisable", "TSModuleInfo" },
 	build = ":TSUpdate",
 	config = function()
+		-- Neovim 0.12 passes directive captures as a list of nodes, but
+		-- nvim-treesitter (master) still hands that list to get_node_text.
+		-- Drop this shim once nvim-treesitter declares 0.12 support.
+		local get_node_text = vim.treesitter.get_node_text
+		vim.treesitter.get_node_text = function(node, source, opts)
+			return get_node_text(type(node) == "table" and node[1] or node, source, opts)
+		end
+
 		-- import nvim-treesitter plugin
 		local treesitter = require("nvim-treesitter.configs")
 
@@ -43,6 +51,10 @@ return {
 				"c",
 				"requirements",
 				"qmljs",
+				"kotlin",
+				"java",
+				"groovy",
+				"xml",
 			},
 			query_linter = {
 				enable = true,

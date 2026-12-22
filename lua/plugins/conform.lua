@@ -25,6 +25,9 @@ return {
 				bash = { "beautysh" },
 				nix = { "alejandra" },
 				-- qml = { "qmlformat" },
+				kotlin = { "ktlint" },
+				xml = { "xmlformat" },
+				java = { "google-java-format" },
 			},
 			format_after_save = {
 				lsp_format = "fallback",
@@ -54,6 +57,16 @@ return {
 				vala_format = {
 					command = "clang-format",
 					-- args = { "--assume-filename=.vala" },
+				},
+				ktlint = {
+					command = "ktlint",
+					args = { "--format", "--stdin" },
+					stdin = true,
+				},
+				xmlformat = {
+					command = "xmlformat",
+					args = { "-" },
+					stdin = true,
 				},
 			},
 		})
